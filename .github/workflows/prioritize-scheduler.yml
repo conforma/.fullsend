@@ -29,7 +29,7 @@ jobs:
 
       - name: Mint fullsend token
         id: app-token
-        uses: fullsend-ai/fullsend/.github/actions/mint-token@094191b0151e3261d65ce2b032a4586654eb44ab # v0
+        uses: fullsend-ai/fullsend/.github/actions/mint-token@c34159a7bda2872758778b456b6fb9b9e211bd62 # v0
         with:
           role: fullsend
           repos: .fullsend
