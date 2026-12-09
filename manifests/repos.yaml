@@ -1,0 +1,338 @@
+# conforma fleet manifest (per-repo managed install).
+#
+# Derived from ~/Downloads/repos-conforma.yaml (v0.50.0, four repos) plus
+# conforma/agent-skills, which the owner added to the scope.
+#
+# Every `config:` block below is captured from that repo's live
+# .fullsend/config.yaml on 2026-12-01, not from a template: roles, agents,
+# runtime, allowed_remote_resources, tracker, status_notifications and
+# inference are copied verbatim. Anything omitted here is a setting the
+# converge would drop.
+#
+# TODO before install: confirm the inference project for the four legacy
+# repos. Their Actions variables are unreadable to the account that wrote
+# this file (403, no admin), so their current project cannot be verified.
+# agent-skills already declares its own project + WIF provider below, which
+# overrides the forge-level value. Add the shared project at the forge level
+# once it is known:
+#
+#   github:
+#     inference:
+#       auth: vertex-wif
+#       project: <project-id>
+#
+# Until then their install commands need --vertex-project <project>.
+# 2026-12-08: every entry moved from tracker.github to tracker.jira (project
+# EC, label-gated poll) and from repo-owned customized/harness/*.yaml
+# overlays to agents[].harness, per KFLUXDP-1448 and the Jira pilot. The
+# 20 harness files are deleted in the matching converge PRs; the
+# customized/skills/retro-filing-policy directories stay.
+version: 1
+github:
+  mint_url: https://mint.fullsend.sh
+  fullsend_ref: v0.58.0
+  # Installer commits carry a Signed-off-by for the installing token's owner.
+  signoff: true
+  inference:
+    auth: vertex-wif
+  repos:
+  - name: conforma/agent-skills
+    config:
+      version: '1'
+      runtime: claude
+      roles:
+      - triage
+      - coder
+      - review
+      - fix
+      - retro
+      - prioritize
+      agents:
+      - name: code
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: fix
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: review
+        harness:
+          env:
+            runner:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux
+            sandbox:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux
+      - name: retro
+        harness:
+          skills:
+          - customized/skills/retro-filing-policy
+      allowed_remote_resources:
+      - https://raw.githubusercontent.com/fullsend-ai/fullsend/
+      - https://raw.githubusercontent.com/fullsend-ai/agents/
+      status_notifications:
+        comment:
+          completion: on_failure
+        reaction:
+          start: enabled
+          completion: disabled
+      inference:
+        project: it-gcp-conforma
+        wif_provider: projects/574388549698/locations/global/workloadIdentityPools/fullsend-inference/providers/gh-conforma-agent-skills
+      tracker:
+        jira:
+          base_url: https://redhat.atlassian.net
+          project: EC
+          poll:
+            enabled: true
+            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
+              "ready-to-code")
+      authorization:
+      - provider: jira
+        write:
+          groups_from: FULLSEND_JIRA_WRITE_GROUPS
+        triage:
+          groups_from: FULLSEND_JIRA_TRIAGE_GROUPS
+        labels: allowlist
+  - name: conforma/cli
+    config:
+      version: '1'
+      roles:
+      - fullsend
+      - triage
+      - coder
+      - fix
+      - review
+      - retro
+      - prioritize
+      agents:
+      - name: code
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: fix
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: review
+        harness:
+          env:
+            runner:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux,renovate[bot]
+              REVIEW_PROTECTED_PATHS: .claude/,.cursor/,.pi/,.gitattributes,.gitignore,.github/,.pre-commit-config.yaml,AGENTS.md,agents/,api-servers/,CLAUDE.md,CODEOWNERS,Containerfile,Dockerfile,harness/,images/,plugins/,policies/,profiles/,providers/,scripts/,skills/,rpms.lock.yaml
+            sandbox:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux,renovate[bot]
+              REVIEW_PROTECTED_PATHS: .claude/,.cursor/,.pi/,.gitattributes,.gitignore,.github/,.pre-commit-config.yaml,AGENTS.md,agents/,api-servers/,CLAUDE.md,CODEOWNERS,Containerfile,Dockerfile,harness/,images/,plugins/,policies/,profiles/,providers/,scripts/,skills/,rpms.lock.yaml
+      - name: retro
+        harness:
+          skills:
+          - customized/skills/retro-filing-policy
+      allowed_remote_resources:
+      - https://raw.githubusercontent.com/fullsend-ai/fullsend/
+      - https://raw.githubusercontent.com/fullsend-ai/agents/
+      status_notifications:
+        comment:
+          completion: on_failure
+        reaction:
+          start: enabled
+          completion: disabled
+      tracker:
+        jira:
+          base_url: https://redhat.atlassian.net
+          project: EC
+          poll:
+            enabled: true
+            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
+              "ready-to-code")
+      authorization:
+      - provider: jira
+        write:
+          groups_from: FULLSEND_JIRA_WRITE_GROUPS
+        triage:
+          groups_from: FULLSEND_JIRA_TRIAGE_GROUPS
+        labels: allowlist
+  - name: conforma/conforma.github.io
+    config:
+      version: '1'
+      roles:
+      - fullsend
+      - triage
+      - coder
+      - fix
+      - review
+      - retro
+      - prioritize
+      agents:
+      - name: code
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: fix
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: review
+        harness:
+          env:
+            runner:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux
+            sandbox:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux
+      - name: retro
+        harness:
+          skills:
+          - customized/skills/retro-filing-policy
+      allowed_remote_resources:
+      - https://raw.githubusercontent.com/fullsend-ai/fullsend/
+      - https://raw.githubusercontent.com/fullsend-ai/agents/
+      status_notifications:
+        comment:
+          completion: on_failure
+        reaction:
+          start: enabled
+          completion: disabled
+      tracker:
+        jira:
+          base_url: https://redhat.atlassian.net
+          project: EC
+          poll:
+            enabled: true
+            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
+              "ready-to-code")
+      authorization:
+      - provider: jira
+        write:
+          groups_from: FULLSEND_JIRA_WRITE_GROUPS
+        triage:
+          groups_from: FULLSEND_JIRA_TRIAGE_GROUPS
+        labels: allowlist
+  - name: conforma/policy
+    config:
+      version: '1'
+      roles:
+      - fullsend
+      - triage
+      - coder
+      - fix
+      - review
+      - retro
+      - prioritize
+      agents:
+      - name: code
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: fix
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: review
+        harness:
+          env:
+            runner:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux
+            sandbox:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux
+      - name: retro
+        harness:
+          skills:
+          - customized/skills/retro-filing-policy
+      allowed_remote_resources:
+      - https://raw.githubusercontent.com/fullsend-ai/fullsend/
+      - https://raw.githubusercontent.com/fullsend-ai/agents/
+      status_notifications:
+        comment:
+          completion: on_failure
+        reaction:
+          start: enabled
+          completion: disabled
+      tracker:
+        jira:
+          base_url: https://redhat.atlassian.net
+          project: EC
+          poll:
+            enabled: true
+            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
+              "ready-to-code")
+      authorization:
+      - provider: jira
+        write:
+          groups_from: FULLSEND_JIRA_WRITE_GROUPS
+        triage:
+          groups_from: FULLSEND_JIRA_TRIAGE_GROUPS
+        labels: allowlist
+  - name: conforma/user-guide
+    config:
+      version: '1'
+      roles:
+      - fullsend
+      - triage
+      - coder
+      - fix
+      - review
+      - retro
+      - prioritize
+      agents:
+      - name: code
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: fix
+        harness:
+          env:
+            runner:
+              GITHUB_SIGNED_COMMITS: 'true'
+      - name: review
+        harness:
+          env:
+            runner:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux
+            sandbox:
+              REVIEW_FINDING_SEVERITY_THRESHOLD: high
+              REVIEW_SKIP_AUTHORS: app/renovate,app/red-hat-konflux
+      - name: retro
+        harness:
+          skills:
+          - customized/skills/retro-filing-policy
+      allowed_remote_resources:
+      - https://raw.githubusercontent.com/fullsend-ai/fullsend/
+      - https://raw.githubusercontent.com/fullsend-ai/agents/
+      status_notifications:
+        comment:
+          completion: on_failure
+        reaction:
+          start: enabled
+          completion: disabled
+      tracker:
+        jira:
+          base_url: https://redhat.atlassian.net
+          project: EC
+          poll:
+            enabled: true
+            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
+              "ready-to-code")
+      authorization:
+      - provider: jira
+        write:
+          groups_from: FULLSEND_JIRA_WRITE_GROUPS
+        triage:
+          groups_from: FULLSEND_JIRA_TRIAGE_GROUPS
+        labels: allowlist
