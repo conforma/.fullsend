@@ -60,6 +60,8 @@ github:
           env:
             runner:
               GITHUB_SIGNED_COMMITS: 'true'
+              CODE_JIRA_STARTED_TRANSITION: 'In Progress'
+              CODE_JIRA_PR_READY_TRANSITION: 'Review'
       - name: fix
         harness:
           env:
@@ -129,6 +131,8 @@ github:
           env:
             runner:
               GITHUB_SIGNED_COMMITS: 'true'
+              CODE_JIRA_STARTED_TRANSITION: 'In Progress'
+              CODE_JIRA_PR_READY_TRANSITION: 'Review'
       - name: fix
         harness:
           env:
@@ -197,6 +201,8 @@ github:
           env:
             runner:
               GITHUB_SIGNED_COMMITS: 'true'
+              CODE_JIRA_STARTED_TRANSITION: 'In Progress'
+              CODE_JIRA_PR_READY_TRANSITION: 'Review'
       - name: fix
         harness:
           env:
@@ -263,6 +269,8 @@ github:
           env:
             runner:
               GITHUB_SIGNED_COMMITS: 'true'
+              CODE_JIRA_STARTED_TRANSITION: 'In Progress'
+              CODE_JIRA_PR_READY_TRANSITION: 'Review'
       - name: fix
         harness:
           env:
@@ -329,6 +337,8 @@ github:
           env:
             runner:
               GITHUB_SIGNED_COMMITS: 'true'
+              CODE_JIRA_STARTED_TRANSITION: 'In Progress'
+              CODE_JIRA_PR_READY_TRANSITION: 'Review'
       - name: fix
         harness:
           env:
