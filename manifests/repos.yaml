@@ -49,12 +49,12 @@ github:
       - prioritize
       agents:
       - name: triage
-        trigger: >-
-          event.entity.kind in ["work_item", "change_proposal"]
-          && event.transition.kind == "comment_added"
-          && has(event.transition.comment.command)
-          && event.transition.comment.command == "/fs-triage"
-          && event.actor.kind == "human"
+        harness:
+          env:
+            runner:
+              JIRA_DUPLICATE_TRANSITION: Refinement
+              JIRA_NOT_PLANNED_TRANSITION: Refinement
+              JIRA_SPLIT_TRANSITION: Refinement
       - name: code
         harness:
           env:
@@ -120,12 +120,12 @@ github:
       - prioritize
       agents:
       - name: triage
-        trigger: >-
-          event.entity.kind in ["work_item", "change_proposal"]
-          && event.transition.kind == "comment_added"
-          && has(event.transition.comment.command)
-          && event.transition.comment.command == "/fs-triage"
-          && event.actor.kind == "human"
+        harness:
+          env:
+            runner:
+              JIRA_DUPLICATE_TRANSITION: Refinement
+              JIRA_NOT_PLANNED_TRANSITION: Refinement
+              JIRA_SPLIT_TRANSITION: Refinement
       - name: code
         harness:
           env:
@@ -190,12 +190,12 @@ github:
       - prioritize
       agents:
       - name: triage
-        trigger: >-
-          event.entity.kind in ["work_item", "change_proposal"]
-          && event.transition.kind == "comment_added"
-          && has(event.transition.comment.command)
-          && event.transition.comment.command == "/fs-triage"
-          && event.actor.kind == "human"
+        harness:
+          env:
+            runner:
+              JIRA_DUPLICATE_TRANSITION: Refinement
+              JIRA_NOT_PLANNED_TRANSITION: Refinement
+              JIRA_SPLIT_TRANSITION: Refinement
       - name: code
         harness:
           env:
@@ -258,12 +258,12 @@ github:
       - prioritize
       agents:
       - name: triage
-        trigger: >-
-          event.entity.kind in ["work_item", "change_proposal"]
-          && event.transition.kind == "comment_added"
-          && has(event.transition.comment.command)
-          && event.transition.comment.command == "/fs-triage"
-          && event.actor.kind == "human"
+        harness:
+          env:
+            runner:
+              JIRA_DUPLICATE_TRANSITION: Refinement
+              JIRA_NOT_PLANNED_TRANSITION: Refinement
+              JIRA_SPLIT_TRANSITION: Refinement
       - name: code
         harness:
           env:
@@ -326,12 +326,12 @@ github:
       - prioritize
       agents:
       - name: triage
-        trigger: >-
-          event.entity.kind in ["work_item", "change_proposal"]
-          && event.transition.kind == "comment_added"
-          && has(event.transition.comment.command)
-          && event.transition.comment.command == "/fs-triage"
-          && event.actor.kind == "human"
+        harness:
+          env:
+            runner:
+              JIRA_DUPLICATE_TRANSITION: Refinement
+              JIRA_NOT_PLANNED_TRANSITION: Refinement
+              JIRA_SPLIT_TRANSITION: Refinement
       - name: code
         harness:
           env:
