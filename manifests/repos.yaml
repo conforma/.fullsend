@@ -49,6 +49,7 @@ github:
       - prioritize
       agents:
       - name: triage
+        trigger: 'event.entity.kind == "work_item" && ((event.transition.kind == "label_changed" && event.transition.label.name in ["ready-for-triage", "fs:triage:ready"] && event.transition.label.action == "added") || (event.transition.kind == "comment_added" && has(event.transition.comment.command) && event.transition.comment.command == "/fs-triage" && event.actor.kind == "human"))'
         harness:
           env:
             runner:
@@ -98,8 +99,7 @@ github:
           project: EC
           poll:
             enabled: true
-            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
-              "ready-to-code")
+            query: 'statusCategory != Done AND updated > -1week AND component = "agent-skills"'
       authorization:
       - provider: jira
         write:
@@ -120,6 +120,7 @@ github:
       - prioritize
       agents:
       - name: triage
+        trigger: 'event.entity.kind == "work_item" && ((event.transition.kind == "label_changed" && event.transition.label.name in ["ready-for-triage", "fs:triage:ready"] && event.transition.label.action == "added") || (event.transition.kind == "comment_added" && has(event.transition.comment.command) && event.transition.comment.command == "/fs-triage" && event.actor.kind == "human"))'
         harness:
           env:
             runner:
@@ -168,8 +169,7 @@ github:
           project: EC
           poll:
             enabled: true
-            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
-              "ready-to-code")
+            query: 'statusCategory != Done AND updated > -1week AND component = "cli"'
       authorization:
       - provider: jira
         write:
@@ -190,6 +190,7 @@ github:
       - prioritize
       agents:
       - name: triage
+        trigger: 'event.entity.kind == "work_item" && ((event.transition.kind == "label_changed" && event.transition.label.name in ["ready-for-triage", "fs:triage:ready"] && event.transition.label.action == "added") || (event.transition.kind == "comment_added" && has(event.transition.comment.command) && event.transition.comment.command == "/fs-triage" && event.actor.kind == "human"))'
         harness:
           env:
             runner:
@@ -236,8 +237,7 @@ github:
           project: EC
           poll:
             enabled: true
-            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
-              "ready-to-code")
+            query: 'statusCategory != Done AND updated > -1week AND component = "conforma.github.io"'
       authorization:
       - provider: jira
         write:
@@ -258,6 +258,7 @@ github:
       - prioritize
       agents:
       - name: triage
+        trigger: 'event.entity.kind == "work_item" && ((event.transition.kind == "label_changed" && event.transition.label.name in ["ready-for-triage", "fs:triage:ready"] && event.transition.label.action == "added") || (event.transition.kind == "comment_added" && has(event.transition.comment.command) && event.transition.comment.command == "/fs-triage" && event.actor.kind == "human"))'
         harness:
           env:
             runner:
@@ -304,8 +305,7 @@ github:
           project: EC
           poll:
             enabled: true
-            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
-              "ready-to-code")
+            query: 'statusCategory != Done AND updated > -1week AND component = "policy"'
       authorization:
       - provider: jira
         write:
@@ -326,6 +326,7 @@ github:
       - prioritize
       agents:
       - name: triage
+        trigger: 'event.entity.kind == "work_item" && ((event.transition.kind == "label_changed" && event.transition.label.name in ["ready-for-triage", "fs:triage:ready"] && event.transition.label.action == "added") || (event.transition.kind == "comment_added" && has(event.transition.comment.command) && event.transition.comment.command == "/fs-triage" && event.actor.kind == "human"))'
         harness:
           env:
             runner:
@@ -372,8 +373,7 @@ github:
           project: EC
           poll:
             enabled: true
-            query: statusCategory != Done AND updated > -1week AND labels in ("ready-for-triage",
-              "ready-to-code")
+            query: 'statusCategory != Done AND updated > -1week AND component = "user-guide"'
       authorization:
       - provider: jira
         write:
