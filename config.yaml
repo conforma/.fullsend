@@ -77,7 +77,7 @@ repos:
         enabled: false
     pr-size-label-action:
         enabled: false
-    review-rot:
+    ptal:
         enabled: false
     step-actions:
         enabled: false
